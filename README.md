@@ -101,7 +101,7 @@ Protected API calls use `Authorization: Bearer <Firebase ID token>`. The backend
 | Businesses and members | `/api/businesses` and `/api/businesses/{id}/...` |
 | Datasets | `/api/businesses/{businessId}/datasets` and `/api/businesses/{businessId}/datasets/{datasetId}/...` |
 
-See the controllers under `backend/src/main/java/com/sohosuite/backend` and the dataset guide for request details. Dataset uploads require an `Idempotency-Key` header.
+See the [backend controllers](backend/src/main/java/com/sohosuite/backend/controller) and the dataset guide for request details. The backend groups Java classes by role in `controller`, `service`, `repository`, `entity`, `dto`, `enums`, `config`, `security`, and `exception`. Dataset uploads require an `Idempotency-Key` header.
 
 ## Development commands
 

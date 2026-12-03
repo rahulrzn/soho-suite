@@ -12,16 +12,16 @@ import org.springframework.http.MediaType;
 import org.springframework.core.MethodParameter;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import com.sohosuite.backend.analytics.controller.AnalyticsController;
-import com.sohosuite.backend.analytics.service.AnalyticsService;
-import com.sohosuite.backend.analytics.service.BusinessHealthScoreService;
-import com.sohosuite.backend.inventory.controller.InventoryController;
-import com.sohosuite.backend.inventory.service.InventoryService;
-import com.sohosuite.backend.expense.controller.ExpenseController;
-import com.sohosuite.backend.expense.service.ExpenseService;
-import com.sohosuite.backend.collaboration.controller.BusinessInvitationController;
-import com.sohosuite.backend.collaboration.controller.OwnershipTransferController;
-import com.sohosuite.backend.collaboration.service.BusinessCollaborationService;
+import com.sohosuite.backend.controller.AnalyticsController;
+import com.sohosuite.backend.service.AnalyticsService;
+import com.sohosuite.backend.service.BusinessHealthScoreService;
+import com.sohosuite.backend.controller.InventoryController;
+import com.sohosuite.backend.service.InventoryService;
+import com.sohosuite.backend.controller.ExpenseController;
+import com.sohosuite.backend.service.ExpenseService;
+import com.sohosuite.backend.controller.BusinessInvitationController;
+import com.sohosuite.backend.controller.OwnershipTransferController;
+import com.sohosuite.backend.service.BusinessCollaborationService;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
@@ -65,7 +65,7 @@ class GlobalExceptionHandlerTests {
     @Test
     void malformedAnalyticsDatesReturnSanitized400WithoutCallingService() throws Exception {
         AnalyticsService service = mock(AnalyticsService.class);
-        MockMvc mvc = MockMvcBuilders.standaloneSetup(new AnalyticsController(service, mock(BusinessHealthScoreService.class), mock(com.sohosuite.backend.analytics.service.BusinessHealthInputService.class)))
+        MockMvc mvc = MockMvcBuilders.standaloneSetup(new AnalyticsController(service, mock(BusinessHealthScoreService.class), mock(com.sohosuite.backend.service.BusinessHealthInputService.class)))
                 .setControllerAdvice(handler).build();
 
         mvc.perform(get("/api/businesses/1/analytics/overview").param("from", "not-a-date").param("to", "2026-01-31"))
@@ -78,7 +78,7 @@ class GlobalExceptionHandlerTests {
     @Test
     void malformedAnalyticsToDateReturns400WithoutCallingService() throws Exception {
         AnalyticsService service = mock(AnalyticsService.class);
-        MockMvc mvc = MockMvcBuilders.standaloneSetup(new AnalyticsController(service, mock(BusinessHealthScoreService.class), mock(com.sohosuite.backend.analytics.service.BusinessHealthInputService.class)))
+        MockMvc mvc = MockMvcBuilders.standaloneSetup(new AnalyticsController(service, mock(BusinessHealthScoreService.class), mock(com.sohosuite.backend.service.BusinessHealthInputService.class)))
                 .setControllerAdvice(handler).build();
         mvc.perform(get("/api/businesses/1/analytics/overview").param("from", "2026-01-01").param("to", "2026-99-99"))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
@@ -88,7 +88,7 @@ class GlobalExceptionHandlerTests {
     @Test
     void unsupportedMediaTypeIsSanitized415() throws Exception {
         AnalyticsService service = mock(AnalyticsService.class);
-        MockMvc mvc = MockMvcBuilders.standaloneSetup(new AnalyticsController(service, mock(BusinessHealthScoreService.class), mock(com.sohosuite.backend.analytics.service.BusinessHealthInputService.class)))
+        MockMvc mvc = MockMvcBuilders.standaloneSetup(new AnalyticsController(service, mock(BusinessHealthScoreService.class), mock(com.sohosuite.backend.service.BusinessHealthInputService.class)))
                 .setControllerAdvice(handler).build();
         mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put(
                 "/api/businesses/1/analytics/dataset-config").contentType(MediaType.TEXT_PLAIN).content("secret"))
